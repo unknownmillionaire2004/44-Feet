@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>40 FEET NEXUS | Hyderabad's Premier Real Estate Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary-dark: #0a0a0a;
+            --primary-blue: #0066ff;
+            --electric-blue: #00aaff;
+            --accent-gold: #ffb300;
+            --accent-amber: #ff8c00;
+            --text-light: #f8fafc;
+            --text-gray: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.6);
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        
+        .glass-effect {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .property-card {
+            transition: all 0.3s ease;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.2);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .glow-on-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .glow-on-hover:hover {
+            box-shadow: 0 0 20px rgba(0, 170, 255, 0.5);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 170, 255, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 170, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 170, 255, 0); }
+        }
+        
+        .scroll-animation {
+            animation: scroll 30s linear infinite;
+        }
+        
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: #334155;
+            outline: none;
+        }
+        
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--electric-blue);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 170, 255, 0.5);
+        }
+        
+        #three-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .comparison-bar {
+            height: 40px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            transition: width 2s ease-in-out;
+            width: 0;
+        }
+        
+        .investment-hotspot {
+            transition: all 0.3s ease;
+        }
+        
+        .investment-hotspot:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 179, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-slate-100">
+    <!-- Three.js Background -->
+    <div id="three-container"></div>
+
+    <!-- Navigation -->
+    <nav class="glass-effect fixed w-full z-50 py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-400 flex items-center justify-center mr-3">
+                    <span class="font-bold text-white">40</span>
+                </div>
+                <h1 class="text-2xl font-bold">40 FEET <span class="text-cyan-400">NEXUS</span></h1>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-slate-300 hover:text-cyan-400 transition-colors">Buy</a>
+                <a href="#" class="text-slate-300 hover:text-cyan-400 transition-colors">Rent</a>
+                <a href="#" class="text-slate-300 hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#" class="text-slate-300 hover:text-cyan-400 transition-colors">Builders</a>
+                <a href="#" class="text-slate-300 hover:text-cyan-400 transition-colors">Investment</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="px-4 py-2 rounded-lg border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white transition-colors">
+                    Login
+                </button>
+                <button class="px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium glow-on-hover">
+                    List Property
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center mb-16 fade-in">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                    <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">DATA-DRIVEN.</span>
+                    <span class="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">INVESTMENT.</span>
+                </h1>
+                <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
+                    Hyderabad's premier real estate platform comparing 50+ developers. Make informed decisions with our AI-powered analytics.
+                </p>
+                
+                <!-- Quick Filters -->
+                <div class="flex flex-wrap justify-center gap-4 mb-10">
+                    <button class="px-6 py-3 rounded-lg bg-slate-800 hover:bg-cyan-600 transition-colors font-medium glow-on-hover">
+                        <i class="fas fa-building mr-2"></i>Flats
+                    </button>
+                    <button class="px-6 py-3 rounded-lg bg-slate-800 hover:bg-cyan-600 transition-colors font-medium glow-on-hover">
+                        <i class="fas fa-home mr-2"></i>Villas
+                    </button>
+                    <button class="px-6 py-3 rounded-lg bg-slate-800 hover:bg-cyan-600 transition-colors font-medium glow-on-hover">
+                        <i class="fas fa-vector-square mr-2"></i>Plots
+                    </button>
+                    <button class="px-6 py-3 rounded-lg bg-slate-800 hover:bg-cyan-600 transition-colors font-medium glow-on-hover">
+                        <i class="fas fa-mountain mr-2"></i>Land
+                    </button>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="glass-effect rounded-2xl p-6 mb-12">
+                    <div class="flex flex-col md:flex-row gap-4 mb-6">
+                        <div class="flex-1">
+                            <label class="block text-slate-400 mb-2">Location</label>
+                            <select class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white">
+                                <option>All Hyderabad</option>
+                                <option>Gachibowli</option>
+                                <option>HITEC City</option>
+                                <option>Financial District</option>
+                                <option>Kokapet</option>
+                                <option>Nanakramguda</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex-1">
+                            <label class="block text-slate-400 mb-2">Property Type</label>
+                            <select class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white">
+                                <option>Any Type</option>
+                                <option>Apartment</option>
+                                <option>Villa</option>
+                                <option>Plot</option>
+                                <option>Commercial</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex-1">
+                            <label class="block text-slate-400 mb-2">BHK</label>
+                            <select class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white">
+                                <option>Any BHK</option>
+                                <option>1 BHK</option>
+                                <option>2 BHK</option>
+                                <option>3 BHK</option>
+                                <option>4 BHK</option>
+                                <option>4+ BHK</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Price Range Slider -->
+                    <div class="mb-6">
+                        <div class="flex justify-between text-slate-400 mb-2">
+                            <span>Price Range</span>
+                            <span id="price-range">₹1 Cr - ₹8 Cr</span>
+                        </div>
+                        <div class="relative">
+                            <input type="range" min="1" max="20" value="1" class="range-slider" id="min-price">
+                            <input type="range" min="1" max="20" value="8" class="range-slider" id="max-price">
+                        </div>
+                    </div>
+                    
+                    <button class="w-full py-4 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-lg glow-on-hover pulse-animation">
+                        <i class="fas fa-search mr-2"></i>FIND PROPERTIES
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Partner Validation -->
+            <div class="mb-20">
+                <h3 class="text-center text-slate-400 mb-6">TRUSTED BY HYDERABAD'S TOP BUILDERS</h3>
+                <div class="relative overflow-hidden">
+                    <div class="flex space-x-12 scroll-animation">
+                        <div class="flex space-x-12">
+                            <div class="text-xl font-semibold text-slate-300 opacity-80">MY HOME GROUP</div>
+                            <div class="text-xl font-semibold text-slate-300 opacity-80">PRESTIGE GROUP</div>
+                            <div class="text-xl font-semibold text-slate-300 opacity-80">BBG LAND</div>
+                            <div class="text-xl font-semibold text-slate-300 opacity-80">APARNA CONST.</div>
+                            <div class="text-xl font-semibold text-slate-300 opacity-80">RAJAPUSHPA</div>
+                            <div class="text-xl font-semibold text-slate-300 opacity-80">ELITE DEVELOPERS</div>
+                            <div class="text-xl font-semibold text-slate-300 opacity-80">MY HOME GROUP</div>
+                            <div class="text-xl font-semibold text-slate-300 opacity-80">PRESTIGE GROUP</div>
+                            <div class="text-xl font-semibold text-slate-300 opacity-80">BBG LAND</div>
+                            <div class="text-xl font-semibold text-slate-300 opacity-80">APARNA CONST.</div>
+                            <div class="text-xl font-semibold text-slate-300 opacity-80">RAJAPUSHPA</div>
+                            <div class="text-xl font-semibold text-slate-300 opacity-80">ELITE DEVELOPERS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Inventory Section -->
+    <section class="py-16 fade-in">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl font-bold">Featured Properties <span class="text-cyan-400">(5,000+)</span></h2>
+                <div class="flex space-x-4">
+                    <button class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-cyan-600 transition-colors">
+                        Sort By: Recommended
+                    </button>
+                    <button class="px-4 py-2 rounded-lg border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white transition-colors">
+                        <i class="fas fa-filter mr-2"></i>Filters
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Property Card 1 -->
+                <div class="property-card glass-effect">
+                    <div class="h-48 bg-gradient-to-r from-cyan-500 to-blue-600 relative">
+                        <div class="absolute top-4 left-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            RERA Compliant
+                        </div>
+                        <div class="absolute top-4 right-4 bg-cyan-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            Ready to Move
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Sky Villas Financial District</h3>
+                            <div class="text-amber-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-2 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-cyan-400"></i>
+                            Financial District, Hyderabad
+                        </p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-cyan-400">₹2.5 Cr</span>
+                                <span class="text-slate-400 text-sm block">Total Investment</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-lg font-semibold">4 BHK</span>
+                                <span class="text-slate-400 text-sm block">2800 Sq.Ft.</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-slate-400 text-sm mb-6">
+                            <span>MY HOME GROUP</span>
+                            <span class="text-amber-400 font-medium">High Growth</span>
+                        </div>
+                        <button class="w-full py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium glow-on-hover">
+                            <i class="fas fa-eye mr-2"></i>View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Property Card 2 -->
+                <div class="property-card glass-effect">
+                    <div class="h-48 bg-gradient-to-r from-purple-500 to-pink-600 relative">
+                        <div class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            Under Construction
+                        </div>
+                        <div class="absolute top-4 right-4 bg-cyan-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            High Growth Plot
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Elite Plots Kokapet</h3>
+                            <div class="text-amber-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-2 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-cyan-400"></i>
+                            Kokapet, Hyderabad
+                        </p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-cyan-400">₹1.2 Cr</span>
+                                <span class="text-slate-400 text-sm block">Total Investment</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-lg font-semibold">Plot</span>
+                                <span class="text-slate-400 text-sm block">300 Sq.Yd.</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-slate-400 text-sm mb-6">
+                            <span>BBG LAND</span>
+                            <span class="text-amber-400 font-medium">Premium Location</span>
+                        </div>
+                        <button class="w-full py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium glow-on-hover">
+                            <i class="fas fa-eye mr-2"></i>View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Property Card 3 -->
+                <div class="property-card glass-effect">
+                    <div class="h-48 bg-gradient-to-r from-amber-500 to-orange-600 relative">
+                        <div class="absolute top-4 left-4 bg-cyan-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            Ready to Move
+                        </div>
+                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                            Low Risk
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold">Tech Towers HITEC City</h3>
+                            <div class="text-amber-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-2 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-2 text-cyan-400"></i>
+                            HITEC City, Hyderabad
+                        </p>
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <span class="text-2xl font-bold text-cyan-400">₹85 L</span>
+                                <span class="text-slate-400 text-sm block">Total Investment</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-lg font-semibold">3 BHK</span>
+                                <span class="text-slate-400 text-sm block">1650 Sq.Ft.</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-slate-400 text-sm mb-6">
+                            <span>PRESTIGE GROUP</span>
+                            <span class="text-amber-400 font-medium">High ROI</span>
+                        </div>
+                        <button class="w-full py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium glow-on-hover">
+                            <i class="fas fa-eye mr-2"></i>View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="px-8 py-3 rounded-lg border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white transition-colors font-medium">
+                    View All Properties <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wealth Nexus Section -->
+    <section class="py-16 fade-in">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-4">THE WEALTH NEXUS</h2>
+                <p class="text-slate-400 text-center mb-12 max-w-2xl mx-auto">
+                    Compare 10-year investment performance across asset classes. Real estate consistently outperforms with lower risk.
+                </p>
+                
+                <div class="glass-effect rounded-2xl p-8">
+                    <h3 class="text-xl font-bold mb-6 text-cyan-400">10-Year CAGR Comparison</h3>
+                    
+                    <!-- Real Estate -->
+                    <div class="mb-8">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Real Estate (Hyderabad Premium)</span>
+                            <span class="text-cyan-400 font-bold">17% CAGR</span>
+                        </div>
+                        <div class="comparison-bar bg-slate-800">
+                            <div class="bar-fill bg-gradient-to-r from-cyan-500 to-blue-600" data-width="95"></div>
+                        </div>
+                        <p class="text-slate-400 text-sm mt-1">Low Risk, High Tangible Asset Value</p>
+                    </div>
+                    
+                    <!-- Stocks -->
+                    <div class="mb-8">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Stocks/Equity</span>
+                            <span class="text-red-400 font-bold">12% CAGR</span>
+                        </div>
+                        <div class="comparison-bar bg-slate-800">
+                            <div class="bar-fill bg-gradient-to-r from-red-500 to-orange-500" data-width="70"></div>
+                        </div>
+                        <p class="text-slate-400 text-sm mt-1">High Volatility, Market Dependent</p>
+                    </div>
+                    
+                    <!-- Mutual Funds -->
+                    <div class="mb-8">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Mutual Funds</span>
+                            <span class="text-green-400 font-bold">13% CAGR</span>
+                        </div>
+                        <div class="comparison-bar bg-slate-800">
+                            <div class="bar-fill bg-gradient-to-r from-green-500 to-emerald-600" data-width="75"></div>
+                        </div>
+                        <p class="text-slate-400 text-sm mt-1">Moderate Risk, Professional Management</p>
+                    </div>
+                    
+                    <!-- Gold -->
+                    <div class="mb-8">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Gold</span>
+                            <span class="text-amber-400 font-bold">8% CAGR</span>
+                        </div>
+                        <div class="comparison-bar bg-slate-800">
+                            <div class="bar-fill bg-gradient-to-r from-amber-400 to-yellow-600" data-width="50"></div>
+                        </div>
+                        <p class="text-slate-400 text-sm mt-1">Inflation Hedge, Lower Growth</p>
+                    </div>
+                    
+                    <div class="mt-10 p-4 bg-slate-800 rounded-lg border-l-4 border-cyan-500">
+                        <p class="text-slate-300">
+                            <i class="fas fa-info-circle text-cyan-400 mr-2"></i>
+                            <strong>Investment Insight:</strong> Hyderabad's real estate has shown consistent 15-20% annual appreciation in premium locations, outperforming traditional investment vehicles with tangible asset security.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Investment Section -->
+    <section class="py-16 fade-in">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">SMART INVESTMENT HOTSPOTS</h2>
+            <p class="text-slate-400 text-center mb-12 max-w-2xl mx-auto">
+                Hyderabad's fastest appreciating locations with proven growth trajectories
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Hotspot 1 -->
+                <div class="investment-hotspot glass-effect rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Kokapet</h3>
+                    <p class="text-slate-400 mb-4">Hyderabad's new financial hub</p>
+                    <div class="bg-slate-800 rounded-lg p-3">
+                        <div class="text-cyan-400 font-bold text-2xl">22%</div>
+                        <div class="text-slate-400 text-sm">Annual Growth</div>
+                    </div>
+                </div>
+                
+                <!-- Hotspot 2 -->
+                <div class="investment-hotspot glass-effect rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-building text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Financial District</h3>
+                    <p class="text-slate-400 mb-4">Corporate hub with premium properties</p>
+                    <div class="bg-slate-800 rounded-lg p-3">
+                        <div class="text-cyan-400 font-bold text-2xl">18%</div>
+                        <div class="text-slate-400 text-sm">Annual Growth</div>
+                    </div>
+                </div>
+                
+                <!-- Hotspot 3 -->
+                <div class="investment-hotspot glass-effect rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-laptop-house text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">HITEC City</h3>
+                    <p class="text-slate-400 mb-4">IT corridor with high rental yield</p>
+                    <div class="bg-slate-800 rounded-lg p-3">
+                        <div class="text-cyan-400 font-bold text-2xl">15%</div>
+                        <div class="text-slate-400 text-sm">Annual Growth</div>
+                    </div>
+                </div>
+                
+                <!-- Hotspot 4 -->
+                <div class="investment-hotspot glass-effect rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-expand text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Shadnagar</h3>
+                    <p class="text-slate-400 mb-4">Emerging growth corridor</p>
+                    <div class="bg-slate-800 rounded-lg p-3">
+                        <div class="text-cyan-400 font-bold text-2xl">25%</div>
+                        <div class="text-slate-400 text-sm">Annual Growth</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 fade-in">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-6">Ready to Make Data-Driven Real Estate Decisions?</h2>
+                <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
+                    Join 10,000+ investors who trust 40 FEET NEXUS for premium Hyderabad properties
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button class="px-8 py-4 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-lg glow-on-hover">
+                        <i class="fas fa-search mr-2"></i>Explore Properties
+                    </button>
+                    <button class="px-8 py-4 rounded-lg border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white transition-colors font-bold text-lg">
+                        <i class="fas fa-chart-bar mr-2"></i>Investment Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-effect border-t border-slate-800 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-400 flex items-center justify-center mr-3">
+                            <span class="font-bold text-white">40</span>
+                        </div>
+                        <h2 class="text-2xl font-bold">40 FEET <span class="text-cyan-400">NEXUS</span></h2>
+                    </div>
+                    <p class="text-slate-400 mb-4">
+                        Hyderabad's premier real estate aggregator platform with AI-powered analytics.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Buy Property</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Rent Property</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Commercial</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Plots & Land</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">New Projects</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">About Us</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Partner With Us</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Contact Info</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-slate-400">
+                            <i class="fas fa-map-marker-alt mr-3 text-cyan-400"></i>
+                            HITEC City, Hyderabad
+                        </li>
+                        <li class="flex items-center text-slate-400">
+                            <i class="fas fa-phone mr-3 text-cyan-400"></i>
+                            +91 98765 43210
+                        </li>
+                        <li class="flex items-center text-slate-400">
+                            <i class="fas fa-envelope mr-3 text-cyan-400"></i>
+                            info@40feetnexus.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-400">
+                <p>&copy; 2024 40 FEET NEXUS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Three.js Particle System
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const render
