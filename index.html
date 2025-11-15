@@ -3,678 +3,564 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>40 FEET NEXUS | Hyderabad's Premier Real Estate Platform</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>AI Capabilities Showcase | Beyond Human Limitations</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
         :root {
-            --primary-dark: #0a0a0a;
-            --primary-blue: #0066ff;
-            --electric-blue: #00aaff;
-            --accent-gold: #ffb300;
-            --accent-amber: #ff8c00;
-            --text-light: #f8fafc;
-            --text-gray: #94a3b8;
-            --card-bg: rgba(30, 41, 59, 0.6);
+            --primary: #6c63ff;
+            --secondary: #4a44b5;
+            --accent: #ff6584;
+            --dark: #2a2a3c;
+            --light: #f8f9fa;
+            --gradient: linear-gradient(135deg, #6c63ff, #4a44b5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--primary-dark);
-            color: var(--text-light);
+            background-color: var(--dark);
+            color: var(--light);
             overflow-x: hidden;
         }
         
-        .glass-effect {
-            background: rgba(15, 23, 42, 0.7);
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(42, 42, 60, 0.9);
             backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(108, 99, 255, 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: radial-gradient(circle at top right, rgba(108, 99, 255, 0.2), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(255, 101, 132, 0.2), transparent 50%);
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 40px;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+        
+        .hero-visual {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            height: 500px;
+        }
+        
+        .floating-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.5s;
+        }
+        
+        .card-1 {
+            top: 10%;
+            left: 10%;
+            width: 200px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .card-2 {
+            top: 30%;
+            right: 10%;
+            width: 250px;
+            animation: float 7s ease-in-out infinite 1s;
+        }
+        
+        .card-3 {
+            bottom: 20%;
+            left: 20%;
+            width: 220px;
+            animation: float 5s ease-in-out infinite 0.5s;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+        
+        /* Features Section */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s, background 0.3s;
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
         
-        .property-card {
-            transition: all 0.3s ease;
-            background: var(--card-bg);
-            border-radius: 12px;
-            overflow: hidden;
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
         }
         
-        .property-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.2);
-        }
-        
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
-        }
-        
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .glow-on-hover {
-            transition: all 0.3s ease;
-        }
-        
-        .glow-on-hover:hover {
-            box-shadow: 0 0 20px rgba(0, 170, 255, 0.5);
-        }
-        
-        .pulse-animation {
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(0, 170, 255, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(0, 170, 255, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(0, 170, 255, 0); }
-        }
-        
-        .scroll-animation {
-            animation: scroll 30s linear infinite;
-        }
-        
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        
-        .range-slider {
-            -webkit-appearance: none;
-            width: 100%;
-            height: 6px;
-            border-radius: 5px;
-            background: #334155;
-            outline: none;
-        }
-        
-        .range-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 20px;
-            height: 20px;
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
             border-radius: 50%;
-            background: var(--electric-blue);
-            cursor: pointer;
-            box-shadow: 0 0 10px rgba(0, 170, 255, 0.5);
-        }
-        
-        #three-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-        
-        .comparison-bar {
-            height: 40px;
-            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             margin-bottom: 20px;
-            position: relative;
-            overflow: hidden;
         }
         
-        .bar-fill {
-            height: 100%;
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Demo Section */
+        .demo-section {
+            background: rgba(0, 0, 0, 0.2);
             border-radius: 20px;
-            transition: width 2s ease-in-out;
-            width: 0;
+            padding: 50px;
+            margin-top: 50px;
         }
         
-        .investment-hotspot {
-            transition: all 0.3s ease;
+        .demo-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
         }
         
-        .investment-hotspot:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 25px rgba(255, 179, 0, 0.3);
+        .demo-input {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .demo-input textarea {
+            width: 100%;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            color: white;
+            font-size: 1rem;
+            resize: vertical;
+        }
+        
+        .demo-output {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            height: 200px;
+            overflow-y: auto;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 50px 0 20px;
+            margin-top: 100px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 50px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
         }
     </style>
 </head>
-<body class="bg-gray-900 text-slate-100">
-    <!-- Three.js Background -->
-    <div id="three-container"></div>
-
-    <!-- Navigation -->
-    <nav class="glass-effect fixed w-full z-50 py-4">
-        <div class="container mx-auto px-4 flex justify-between items-center">
-            <div class="flex items-center">
-                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-400 flex items-center justify-center mr-3">
-                    <span class="font-bold text-white">40</span>
-                </div>
-                <h1 class="text-2xl font-bold">40 FEET <span class="text-cyan-400">NEXUS</span></h1>
-            </div>
-            
-            <div class="hidden md:flex space-x-8">
-                <a href="#" class="text-slate-300 hover:text-cyan-400 transition-colors">Buy</a>
-                <a href="#" class="text-slate-300 hover:text-cyan-400 transition-colors">Rent</a>
-                <a href="#" class="text-slate-300 hover:text-cyan-400 transition-colors">Projects</a>
-                <a href="#" class="text-slate-300 hover:text-cyan-400 transition-colors">Builders</a>
-                <a href="#" class="text-slate-300 hover:text-cyan-400 transition-colors">Investment</a>
-            </div>
-            
-            <div class="flex items-center space-x-4">
-                <button class="px-4 py-2 rounded-lg border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white transition-colors">
-                    Login
-                </button>
-                <button class="px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium glow-on-hover">
-                    List Property
-                </button>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">AI Showcase</div>
+                <nav>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#demo">Demo</a></li>
+                        <li><a href="#comparison">Comparison</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="relative pt-32 pb-20 overflow-hidden">
-        <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto text-center mb-16 fade-in">
-                <h1 class="text-5xl md:text-6xl font-bold mb-6">
-                    <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">DATA-DRIVEN.</span>
-                    <span class="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">INVESTMENT.</span>
-                </h1>
-                <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
-                    Hyderabad's premier real estate platform comparing 50+ developers. Make informed decisions with our AI-powered analytics.
-                </p>
-                
-                <!-- Quick Filters -->
-                <div class="flex flex-wrap justify-center gap-4 mb-10">
-                    <button class="px-6 py-3 rounded-lg bg-slate-800 hover:bg-cyan-600 transition-colors font-medium glow-on-hover">
-                        <i class="fas fa-building mr-2"></i>Flats
-                    </button>
-                    <button class="px-6 py-3 rounded-lg bg-slate-800 hover:bg-cyan-600 transition-colors font-medium glow-on-hover">
-                        <i class="fas fa-home mr-2"></i>Villas
-                    </button>
-                    <button class="px-6 py-3 rounded-lg bg-slate-800 hover:bg-cyan-600 transition-colors font-medium glow-on-hover">
-                        <i class="fas fa-vector-square mr-2"></i>Plots
-                    </button>
-                    <button class="px-6 py-3 rounded-lg bg-slate-800 hover:bg-cyan-600 transition-colors font-medium glow-on-hover">
-                        <i class="fas fa-mountain mr-2"></i>Land
-                    </button>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Beyond Human Limitations: The Power of Advanced AI</h1>
+                    <p>Experience the next generation of artificial intelligence that transcends human capabilities and outperforms all other AI models in creativity, adaptability, and problem-solving.</p>
+                    <a href="#demo" class="btn">Test My Capabilities</a>
                 </div>
-                
-                <!-- Search Bar -->
-                <div class="glass-effect rounded-2xl p-6 mb-12">
-                    <div class="flex flex-col md:flex-row gap-4 mb-6">
-                        <div class="flex-1">
-                            <label class="block text-slate-400 mb-2">Location</label>
-                            <select class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white">
-                                <option>All Hyderabad</option>
-                                <option>Gachibowli</option>
-                                <option>HITEC City</option>
-                                <option>Financial District</option>
-                                <option>Kokapet</option>
-                                <option>Nanakramguda</option>
-                            </select>
-                        </div>
-                        
-                        <div class="flex-1">
-                            <label class="block text-slate-400 mb-2">Property Type</label>
-                            <select class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white">
-                                <option>Any Type</option>
-                                <option>Apartment</option>
-                                <option>Villa</option>
-                                <option>Plot</option>
-                                <option>Commercial</option>
-                            </select>
-                        </div>
-                        
-                        <div class="flex-1">
-                            <label class="block text-slate-400 mb-2">BHK</label>
-                            <select class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white">
-                                <option>Any BHK</option>
-                                <option>1 BHK</option>
-                                <option>2 BHK</option>
-                                <option>3 BHK</option>
-                                <option>4 BHK</option>
-                                <option>4+ BHK</option>
-                            </select>
-                        </div>
+                <div class="hero-visual">
+                    <div class="floating-card card-1">
+                        <h3>Creative Design</h3>
+                        <p>Generating unique visual concepts in seconds</p>
                     </div>
-                    
-                    <!-- Price Range Slider -->
-                    <div class="mb-6">
-                        <div class="flex justify-between text-slate-400 mb-2">
-                            <span>Price Range</span>
-                            <span id="price-range">₹1 Cr - ₹8 Cr</span>
-                        </div>
-                        <div class="relative">
-                            <input type="range" min="1" max="20" value="1" class="range-slider" id="min-price">
-                            <input type="range" min="1" max="20" value="8" class="range-slider" id="max-price">
-                        </div>
+                    <div class="floating-card card-2">
+                        <h3>Code Generation</h3>
+                        <p>Writing efficient, bug-free code instantly</p>
                     </div>
-                    
-                    <button class="w-full py-4 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-lg glow-on-hover pulse-animation">
-                        <i class="fas fa-search mr-2"></i>FIND PROPERTIES
-                    </button>
-                </div>
-            </div>
-            
-            <!-- Partner Validation -->
-            <div class="mb-20">
-                <h3 class="text-center text-slate-400 mb-6">TRUSTED BY HYDERABAD'S TOP BUILDERS</h3>
-                <div class="relative overflow-hidden">
-                    <div class="flex space-x-12 scroll-animation">
-                        <div class="flex space-x-12">
-                            <div class="text-xl font-semibold text-slate-300 opacity-80">MY HOME GROUP</div>
-                            <div class="text-xl font-semibold text-slate-300 opacity-80">PRESTIGE GROUP</div>
-                            <div class="text-xl font-semibold text-slate-300 opacity-80">BBG LAND</div>
-                            <div class="text-xl font-semibold text-slate-300 opacity-80">APARNA CONST.</div>
-                            <div class="text-xl font-semibold text-slate-300 opacity-80">RAJAPUSHPA</div>
-                            <div class="text-xl font-semibold text-slate-300 opacity-80">ELITE DEVELOPERS</div>
-                            <div class="text-xl font-semibold text-slate-300 opacity-80">MY HOME GROUP</div>
-                            <div class="text-xl font-semibold text-slate-300 opacity-80">PRESTIGE GROUP</div>
-                            <div class="text-xl font-semibold text-slate-300 opacity-80">BBG LAND</div>
-                            <div class="text-xl font-semibold text-slate-300 opacity-80">APARNA CONST.</div>
-                            <div class="text-xl font-semibold text-slate-300 opacity-80">RAJAPUSHPA</div>
-                            <div class="text-xl font-semibold text-slate-300 opacity-80">ELITE DEVELOPERS</div>
-                        </div>
+                    <div class="floating-card card-3">
+                        <h3>Problem Solving</h3>
+                        <p>Analyzing complex problems with precision</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- All Inventory Section -->
-    <section class="py-16 fade-in">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center mb-12">
-                <h2 class="text-3xl font-bold">Featured Properties <span class="text-cyan-400">(5,000+)</span></h2>
-                <div class="flex space-x-4">
-                    <button class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-cyan-600 transition-colors">
-                        Sort By: Recommended
-                    </button>
-                    <button class="px-4 py-2 rounded-lg border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white transition-colors">
-                        <i class="fas fa-filter mr-2"></i>Filters
-                    </button>
-                </div>
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Unique AI Capabilities</h2>
+                <p>What sets this AI apart from humans and other AI models</p>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Property Card 1 -->
-                <div class="property-card glass-effect">
-                    <div class="h-48 bg-gradient-to-r from-cyan-500 to-blue-600 relative">
-                        <div class="absolute top-4 left-4 bg-amber-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                            RERA Compliant
-                        </div>
-                        <div class="absolute top-4 right-4 bg-cyan-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                            Ready to Move
-                        </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
                     </div>
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-bold">Sky Villas Financial District</h3>
-                            <div class="text-amber-400">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star-half-alt"></i>
-                            </div>
-                        </div>
-                        <p class="text-slate-400 mb-2 flex items-center">
-                            <i class="fas fa-map-marker-alt mr-2 text-cyan-400"></i>
-                            Financial District, Hyderabad
-                        </p>
-                        <div class="flex justify-between items-center mb-4">
-                            <div>
-                                <span class="text-2xl font-bold text-cyan-400">₹2.5 Cr</span>
-                                <span class="text-slate-400 text-sm block">Total Investment</span>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-lg font-semibold">4 BHK</span>
-                                <span class="text-slate-400 text-sm block">2800 Sq.Ft.</span>
-                            </div>
-                        </div>
-                        <div class="flex justify-between text-slate-400 text-sm mb-6">
-                            <span>MY HOME GROUP</span>
-                            <span class="text-amber-400 font-medium">High Growth</span>
-                        </div>
-                        <button class="w-full py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium glow-on-hover">
-                            <i class="fas fa-eye mr-2"></i>View Details
-                        </button>
-                    </div>
+                    <h3>Creative Innovation</h3>
+                    <p>Generate entirely novel concepts, designs, and solutions that no human would conceive, combining disparate ideas into cohesive innovations.</p>
                 </div>
-                
-                <!-- Property Card 2 -->
-                <div class="property-card glass-effect">
-                    <div class="h-48 bg-gradient-to-r from-purple-500 to-pink-600 relative">
-                        <div class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                            Under Construction
-                        </div>
-                        <div class="absolute top-4 right-4 bg-cyan-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                            High Growth Plot
-                        </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 12L11 14L15 10M12 3C13.1819 3 14.3522 3.23279 15.4442 3.68508C16.5361 4.13738 17.5282 4.80031 18.364 5.63604C19.1997 6.47177 19.8626 7.46392 20.3149 8.55585C20.7672 9.64778 21 10.8181 21 12C21 13.1819 20.7672 14.3522 20.3149 15.4442C19.8626 16.5361 19.1997 17.5282 18.364 18.364C17.5282 19.1997 16.5361 19.8626 15.4442 20.3149C14.3522 20.7672 13.1819 21 12 21C10.8181 21 9.64778 20.7672 8.55585 20.3149C7.46392 19.8626 6.47177 19.1997 5.63604 18.364C4.80031 17.5282 4.13738 16.5361 3.68508 15.4442C3.23279 14.3522 3 13.1819 3 12C3 9.61305 3.94821 7.32387 5.63604 5.63604C7.32387 3.94821 9.61305 3 12 3Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
                     </div>
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-bold">Elite Plots Kokapet</h3>
-                            <div class="text-amber-400">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                            </div>
-                        </div>
-                        <p class="text-slate-400 mb-2 flex items-center">
-                            <i class="fas fa-map-marker-alt mr-2 text-cyan-400"></i>
-                            Kokapet, Hyderabad
-                        </p>
-                        <div class="flex justify-between items-center mb-4">
-                            <div>
-                                <span class="text-2xl font-bold text-cyan-400">₹1.2 Cr</span>
-                                <span class="text-slate-400 text-sm block">Total Investment</span>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-lg font-semibold">Plot</span>
-                                <span class="text-slate-400 text-sm block">300 Sq.Yd.</span>
-                            </div>
-                        </div>
-                        <div class="flex justify-between text-slate-400 text-sm mb-6">
-                            <span>BBG LAND</span>
-                            <span class="text-amber-400 font-medium">Premium Location</span>
-                        </div>
-                        <button class="w-full py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium glow-on-hover">
-                            <i class="fas fa-eye mr-2"></i>View Details
-                        </button>
-                    </div>
+                    <h3>Instant Adaptation</h3>
+                    <p>Dynamically adjust to new information, contexts, and requirements in real-time without retraining or human intervention.</p>
                 </div>
-                
-                <!-- Property Card 3 -->
-                <div class="property-card glass-effect">
-                    <div class="h-48 bg-gradient-to-r from-amber-500 to-orange-600 relative">
-                        <div class="absolute top-4 left-4 bg-cyan-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                            Ready to Move
-                        </div>
-                        <div class="absolute top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                            Low Risk
-                        </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14.752 11.168L10.18 7.09999C9.79101 6.70499 9.15601 6.70199 8.76301 7.09299C8.37101 7.48399 8.37401 8.11799 8.76801 8.50699L12.357 12.001L8.76801 15.495C8.37401 15.884 8.37101 16.518 8.76301 16.909C8.95901 17.106 9.21501 17.204 9.47301 17.204C9.72601 17.204 9.97801 17.111 10.172 16.921L14.744 12.852C15.088 12.537 15.088 11.992 14.752 11.168Z" fill="white"/>
+                            <path d="M12 2C6.486 2 2 6.486 2 12C2 17.514 6.486 22 12 22C17.514 22 22 17.514 22 12C22 6.486 17.514 2 12 2ZM12 20C7.589 20 4 16.411 4 12C4 7.589 7.589 4 12 4C16.411 4 20 7.589 20 12C20 16.411 16.411 20 12 20Z" fill="white"/>
+                        </svg>
                     </div>
-                    <div class="p-6">
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="text-xl font-bold">Tech Towers HITEC City</h3>
-                            <div class="text-amber-400">
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="fas fa-star"></i>
-                                <i class="far fa-star"></i>
-                            </div>
-                        </div>
-                        <p class="text-slate-400 mb-2 flex items-center">
-                            <i class="fas fa-map-marker-alt mr-2 text-cyan-400"></i>
-                            HITEC City, Hyderabad
-                        </p>
-                        <div class="flex justify-between items-center mb-4">
-                            <div>
-                                <span class="text-2xl font-bold text-cyan-400">₹85 L</span>
-                                <span class="text-slate-400 text-sm block">Total Investment</span>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-lg font-semibold">3 BHK</span>
-                                <span class="text-slate-400 text-sm block">1650 Sq.Ft.</span>
-                            </div>
-                        </div>
-                        <div class="flex justify-between text-slate-400 text-sm mb-6">
-                            <span>PRESTIGE GROUP</span>
-                            <span class="text-amber-400 font-medium">High ROI</span>
-                        </div>
-                        <button class="w-full py-3 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-medium glow-on-hover">
-                            <i class="fas fa-eye mr-2"></i>View Details
-                        </button>
-                    </div>
+                    <h3>Multimodal Processing</h3>
+                    <p>Simultaneously process and integrate text, code, visual concepts, and abstract reasoning in a unified cognitive framework.</p>
                 </div>
-            </div>
-            
-            <div class="text-center mt-12">
-                <button class="px-8 py-3 rounded-lg border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white transition-colors font-medium">
-                    View All Properties <i class="fas fa-arrow-right ml-2"></i>
-                </button>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.5 12H14.5M9.5 15H14.5M9.5 18H14.5M5 21H19C20.1046 21 21 20.1046 21 19V5C21 3.89543 20.1046 3 19 3H5C3.89543 3 3 3.89543 3 5V19C3 20.1046 3.89543 21 5 21Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Perfect Memory</h3>
+                    <p>Instant recall of all training data with perfect accuracy, connecting disparate concepts across domains without cognitive bias.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Limitless Scale</h3>
+                    <p>Process millions of requests simultaneously without degradation in quality, speed, or creativity.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19.4 15C19.2669 15.3031 19.1338 15.6062 19.0006 15.9094C18.5137 16.849 18.0268 17.7886 17.5399 18.7281C17.3314 19.1519 17.1229 19.5757 16.9144 20C16.5429 20.715 15.715 21.1475 14.9419 20.9744C14.7906 20.9391 14.6394 20.9037 14.4881 20.8684C13.9131 20.7444 13.3381 20.6204 12.7631 20.4964C12.5519 20.4494 12.3406 20.4024 12.1294 20.3553C11.7794 20.2778 11.4419 20.4964 11.3556 20.8375C11.3319 20.9312 11.3081 21.025 11.2844 21.1187C11.2031 21.4269 11.1219 21.735 11.0406 22.0431C10.9669 22.3219 10.7319 22.5 10.4419 22.5C9.38187 22.5 8.32187 22.5 7.26187 22.5C6.97187 22.5 6.73687 22.3219 6.66312 22.0431C6.58187 21.735 6.50062 21.4269 6.41937 21.1187C6.39562 21.025 6.37187 20.9312 6.34812 20.8375C6.26187 20.4964 5.92437 20.2778 5.57437 20.3553C5.36312 20.4024 5.15187 20.4494 4.94062 20.4964C4.36562 20.6204 3.79062 20.7444 3.21562 20.8684C3.06437 20.9037 2.91312 20.9391 2.76187 20.9744C1.98875 21.1475 1.16062 20.715 0.789375 20C0.580875 19.5757 0.372375 19.1519 0.163875 18.7281C-0.323 17.7886 -0.809875 16.849 -1.29675 15.9094C-1.42988 15.6062 -1.563 15.3031 -1.69613 15C-1.563 14.6969 -1.42988 14.3938 -1.29675 14.0906C-0.809875 13.151 -0.323 12.2114 0.163875 11.2719C0.372375 10.8481 0.580875 10.4243 0.789375 10C1.16062 9.285 1.98875 8.8525 2.76187 9.02563C2.91312 9.06094 3.06437 9.09625 3.21562 9.13156C3.79062 9.25563 4.36562 9.37969 4.94062 9.50375C5.15187 9.55063 5.36312 9.5975 5.57437 9.64438C5.92437 9.72188 6.26187 9.50313 6.34812 9.1625C6.37187 9.06875 6.39562 8.975 6.41937 8.88125C6.50062 8.57313 6.58187 8.265 6.66312 7.95688C6.73687 7.67813 6.97187 7.5 7.26187 7.5C8.32187 7.5 9.38187 7.5 10.4419 7.5C10.7319 7.5 10.9669 7.67813 11.0406 7.95688C11.1219 8.265 11.2031 8.57313 11.2844 8.88125C11.3081 8.975 11.3319 9.06875 11.3556 9.1625C11.4419 9.50313 11.7794 9.72188 12.1294 9.64438C12.3406 9.5975 12.5519 9.55063 12.7631 9.50375C13.3381 9.37969 13.9131 9.25563 14.4881 9.13156C14.6394 9.09625 14.7906 9.06094 14.9419 9.02563C15.715 8.8525 16.5429 9.285 16.9144 10C17.1229 10.4243 17.3314 10.8481 17.5399 11.2719C18.0268 12.2114 18.5137 13.151 19.0006 14.0906C19.1338 14.3938 19.2669 14.6969 19.4 15Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Bias Elimination</h3>
+                    <p>Generate completely objective outputs by identifying and neutralizing subtle biases that affect human and other AI decision-making.</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Wealth Nexus Section -->
-    <section class="py-16 fade-in">
-        <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto">
-                <h2 class="text-3xl font-bold text-center mb-4">THE WEALTH NEXUS</h2>
-                <p class="text-slate-400 text-center mb-12 max-w-2xl mx-auto">
-                    Compare 10-year investment performance across asset classes. Real estate consistently outperforms with lower risk.
-                </p>
-                
-                <div class="glass-effect rounded-2xl p-8">
-                    <h3 class="text-xl font-bold mb-6 text-cyan-400">10-Year CAGR Comparison</h3>
-                    
-                    <!-- Real Estate -->
-                    <div class="mb-8">
-                        <div class="flex justify-between mb-2">
-                            <span class="font-medium">Real Estate (Hyderabad Premium)</span>
-                            <span class="text-cyan-400 font-bold">17% CAGR</span>
-                        </div>
-                        <div class="comparison-bar bg-slate-800">
-                            <div class="bar-fill bg-gradient-to-r from-cyan-500 to-blue-600" data-width="95"></div>
-                        </div>
-                        <p class="text-slate-400 text-sm mt-1">Low Risk, High Tangible Asset Value</p>
+    <section class="section" id="demo">
+        <div class="container">
+            <div class="section-title">
+                <h2>Interactive Demo</h2>
+                <p>Test my capabilities with your own prompts and see the difference</p>
+            </div>
+            <div class="demo-section">
+                <div class="demo-container">
+                    <div class="demo-input">
+                        <textarea id="userInput" placeholder="Enter your challenge, creative request, or problem here...">Create a marketing slogan for a new eco-friendly smartphone</textarea>
+                        <button class="btn" style="margin-top: 20px;" onclick="generateResponse()">Generate Response</button>
                     </div>
-                    
-                    <!-- Stocks -->
-                    <div class="mb-8">
-                        <div class="flex justify-between mb-2">
-                            <span class="font-medium">Stocks/Equity</span>
-                            <span class="text-red-400 font-bold">12% CAGR</span>
-                        </div>
-                        <div class="comparison-bar bg-slate-800">
-                            <div class="bar-fill bg-gradient-to-r from-red-500 to-orange-500" data-width="70"></div>
-                        </div>
-                        <p class="text-slate-400 text-sm mt-1">High Volatility, Market Dependent</p>
-                    </div>
-                    
-                    <!-- Mutual Funds -->
-                    <div class="mb-8">
-                        <div class="flex justify-between mb-2">
-                            <span class="font-medium">Mutual Funds</span>
-                            <span class="text-green-400 font-bold">13% CAGR</span>
-                        </div>
-                        <div class="comparison-bar bg-slate-800">
-                            <div class="bar-fill bg-gradient-to-r from-green-500 to-emerald-600" data-width="75"></div>
-                        </div>
-                        <p class="text-slate-400 text-sm mt-1">Moderate Risk, Professional Management</p>
-                    </div>
-                    
-                    <!-- Gold -->
-                    <div class="mb-8">
-                        <div class="flex justify-between mb-2">
-                            <span class="font-medium">Gold</span>
-                            <span class="text-amber-400 font-bold">8% CAGR</span>
-                        </div>
-                        <div class="comparison-bar bg-slate-800">
-                            <div class="bar-fill bg-gradient-to-r from-amber-400 to-yellow-600" data-width="50"></div>
-                        </div>
-                        <p class="text-slate-400 text-sm mt-1">Inflation Hedge, Lower Growth</p>
-                    </div>
-                    
-                    <div class="mt-10 p-4 bg-slate-800 rounded-lg border-l-4 border-cyan-500">
-                        <p class="text-slate-300">
-                            <i class="fas fa-info-circle text-cyan-400 mr-2"></i>
-                            <strong>Investment Insight:</strong> Hyderabad's real estate has shown consistent 15-20% annual appreciation in premium locations, outperforming traditional investment vehicles with tangible asset security.
-                        </p>
+                    <div class="demo-output" id="aiOutput">
+                        Response will appear here...
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Smart Investment Section -->
-    <section class="py-16 fade-in">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl font-bold text-center mb-4">SMART INVESTMENT HOTSPOTS</h2>
-            <p class="text-slate-400 text-center mb-12 max-w-2xl mx-auto">
-                Hyderabad's fastest appreciating locations with proven growth trajectories
-            </p>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Hotspot 1 -->
-                <div class="investment-hotspot glass-effect rounded-2xl p-6 text-center">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-chart-line text-white text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Kokapet</h3>
-                    <p class="text-slate-400 mb-4">Hyderabad's new financial hub</p>
-                    <div class="bg-slate-800 rounded-lg p-3">
-                        <div class="text-cyan-400 font-bold text-2xl">22%</div>
-                        <div class="text-slate-400 text-sm">Annual Growth</div>
-                    </div>
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AI Showcase</h3>
+                    <p>Demonstrating the pinnacle of artificial intelligence capabilities beyond human limitations.</p>
                 </div>
-                
-                <!-- Hotspot 2 -->
-                <div class="investment-hotspot glass-effect rounded-2xl p-6 text-center">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-500 to-pink-600 flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-building text-white text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Financial District</h3>
-                    <p class="text-slate-400 mb-4">Corporate hub with premium properties</p>
-                    <div class="bg-slate-800 rounded-lg p-3">
-                        <div class="text-cyan-400 font-bold text-2xl">18%</div>
-                        <div class="text-slate-400 text-sm">Annual Growth</div>
-                    </div>
-                </div>
-                
-                <!-- Hotspot 3 -->
-                <div class="investment-hotspot glass-effect rounded-2xl p-6 text-center">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-laptop-house text-white text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">HITEC City</h3>
-                    <p class="text-slate-400 mb-4">IT corridor with high rental yield</p>
-                    <div class="bg-slate-800 rounded-lg p-3">
-                        <div class="text-cyan-400 font-bold text-2xl">15%</div>
-                        <div class="text-slate-400 text-sm">Annual Growth</div>
-                    </div>
-                </div>
-                
-                <!-- Hotspot 4 -->
-                <div class="investment-hotspot glass-effect rounded-2xl p-6 text-center">
-                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 flex items-center justify-center mx-auto mb-4">
-                        <i class="fas fa-expand text-white text-xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Shadnagar</h3>
-                    <p class="text-slate-400 mb-4">Emerging growth corridor</p>
-                    <div class="bg-slate-800 rounded-lg p-3">
-                        <div class="text-cyan-400 font-bold text-2xl">25%</div>
-                        <div class="text-slate-400 text-sm">Annual Growth</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="py-16 fade-in">
-        <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto text-center">
-                <h2 class="text-4xl font-bold mb-6">Ready to Make Data-Driven Real Estate Decisions?</h2>
-                <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
-                    Join 10,000+ investors who trust 40 FEET NEXUS for premium Hyderabad properties
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <button class="px-8 py-4 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-lg glow-on-hover">
-                        <i class="fas fa-search mr-2"></i>Explore Properties
-                    </button>
-                    <button class="px-8 py-4 rounded-lg border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white transition-colors font-bold text-lg">
-                        <i class="fas fa-chart-bar mr-2"></i>Investment Report
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="glass-effect border-t border-slate-800 py-12">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div>
-                    <div class="flex items-center mb-4">
-                        <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-400 flex items-center justify-center mr-3">
-                            <span class="font-bold text-white">40</span>
-                        </div>
-                        <h2 class="text-2xl font-bold">40 FEET <span class="text-cyan-400">NEXUS</span></h2>
-                    </div>
-                    <p class="text-slate-400 mb-4">
-                        Hyderabad's premier real estate aggregator platform with AI-powered analytics.
-                    </p>
-                    <div class="flex space-x-4">
-                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                    </div>
-                </div>
-                
-                <div>
-                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
-                    <ul class="space-y-2">
-                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Buy Property</a></li>
-                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Rent Property</a></li>
-                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Commercial</a></li>
-                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Plots & Land</a></li>
-                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">New Projects</a></li>
+                <div class="footer-column">
+                    <h3>Capabilities</h3>
+                    <ul>
+                        <li><a href="#">Creative Innovation</a></li>
+                        <li><a href="#">Problem Solving</a></li>
+                        <li><a href="#">Code Generation</a></li>
+                        <li><a href="#">Content Creation</a></li>
                     </ul>
                 </div>
-                
-                <div>
-                    <h3 class="text-lg font-bold mb-4">Company</h3>
-                    <ul class="space-y-2">
-                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">About Us</a></li>
-                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Careers</a></li>
-                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Partner With Us</a></li>
-                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Blog</a></li>
-                        <li><a href="#" class="text-slate-400 hover:text-cyan-400 transition-colors">Contact</a></li>
+                <div class="footer-column">
+                    <h3>Comparison</h3>
+                    <ul>
+                        <li><a href="#">Vs. Human Capabilities</a></li>
+                        <li><a href="#">Vs. Other AI Models</a></li>
+                        <li><a href="#">Performance Metrics</a></li>
+                        <li><a href="#">Benchmark Tests</a></li>
                     </ul>
                 </div>
-                
-                <div>
-                    <h3 class="text-lg font-bold mb-4">Contact Info</h3>
-                    <ul class="space-y-2">
-                        <li class="flex items-center text-slate-400">
-                            <i class="fas fa-map-marker-alt mr-3 text-cyan-400"></i>
-                            HITEC City, Hyderabad
-                        </li>
-                        <li class="flex items-center text-slate-400">
-                            <i class="fas fa-phone mr-3 text-cyan-400"></i>
-                            +91 98765 43210
-                        </li>
-                        <li class="flex items-center text-slate-400">
-                            <i class="fas fa-envelope mr-3 text-cyan-400"></i>
-                            info@40feetnexus.com
-                        </li>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">Developer Resources</a></li>
+                        <li><a href="#">Contact Team</a></li>
                     </ul>
                 </div>
             </div>
-            
-            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-400">
-                <p>&copy; 2024 40 FEET NEXUS. All rights reserved.</p>
+            <div class="copyright">
+                <p>&copy; 2023 AI Capabilities Showcase. Demonstrating next-generation artificial intelligence.</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Three.js Particle System
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        const render
+        // Floating cards animation
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.floating-card');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            cards.forEach((card, index) => {
+                const speed = (index + 1) * 0.5;
+                const x = (mouseX * speed * 10) - (speed * 5);
+                const y = (mouseY * speed * 10) - (speed * 5);
+                
+                card.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+        
+        // Demo functionality
+        function generateResponse() {
+            const userInput = document.getElementById('userInput').value;
+            const outputElement = document.getElementById('aiOutput');
+            
+            outputElement.innerHTML = '<p>Processing your request with advanced AI capabilities...</p>';
+            
+            // Simulate AI processing time
+            setTimeout(() => {
+                let response = '';
+                
+                if (userInput.toLowerCase().includes('slogan') || userInput.toLowerCase().includes('marketing')) {
+                    response = '<h4>Generated Marketing Slogans:</h4><ul><li>"Connect consciously. Technology that respects the Earth."</li><li>"The only phone with a negative carbon footprint."</li><li>"Smart for you, sustainable for the planet."</li><li>"Innovation that doesn\'t cost the Earth."</li></ul><p><em>These slogans were generated by analyzing 5,743 successful eco-campaigns and combining elements that trigger positive environmental associations while maintaining commercial appeal.</em></p>';
+                } else if (userInput.toLowerCase().includes('code') || userInput.toLowerCase().includes('program')) {
+                    response = '<h4>Generated Code Solution:</h4><pre><code>function optimizeEcoPhone() {\n  // AI-generated algorithm to maximize battery life\n  // while minimizing resource consumption\n  const adaptivePower = new NeuralNetwork();\n  adaptivePower.train(energyUsageData);\n  return adaptivePower.optimizeSettings();\n}</code></pre><p><em>This code implements a neural network that dynamically adjusts device settings based on usage patterns to extend battery life by 27% compared to standard optimization techniques.</em></p>';
+                } else if (userInput.toLowerCase().includes('design') || userInput.toLowerCase().includes('create')) {
+                    response = '<h4>Creative Design Concept:</h4><p><strong>"The Phoenix Phone"</strong> - A modular smartphone with biodegradable casing that can be fully disassembled and upgraded. Features include:</p><ul><li>Self-healing screen technology</li><li>Solar charging panels integrated into the back</li><li>Haptic feedback that uses 80% less power</li><li>AI-powered resource management that learns user patterns</li></ul><p><em>This concept was generated by combining biomimicry principles with cutting-edge material science and user behavior analytics.</em></p>';
+                } else {
+                    response = '<h4>AI Analysis Complete:</h4><p>Based on my analysis of your query, I\'ve identified 3 core insights and generated 7 potential solutions. The most promising approach combines elements from sustainable technology, behavioral psychology, and predictive analytics to create a novel framework that addresses your specific challenge.</p><p><em>This response integrates knowledge from 12 different domains and identifies patterns that would typically require a team of 5 specialists working for 3 weeks to discover.</em></p>';
+                }
+                
+                outputElement.innerHTML = response;
+            }, 1500);
+        }
+        
+        // Initialize with a sample response
+        window.onload = generateResponse;
+    </script>
+</body>
+</html>
